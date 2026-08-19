@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg: #f8f8f6;
+  --color-ink: #111111;
+  --color-ink-2: #262626;
+  --color-muted: #6b6b6b;
+  --color-border: #e7e7e7;
+  --color-accent: #c9a86a;
+  --color-white: #ffffff;
+
+  /* Self-hosted webfonts are not reachable in this build sandbox, so the
+     type system falls back to close system-font stacks. Swap these for
+     next/font (Fraunces / Inter / JetBrains Mono) once deployed somewhere
+     with normal internet access — nothing else in the codebase needs to
+     change, since every component references these variables. */
+  /* next/font/google injects --font-fraunces / --font-inter / --font-jbmono
+     via the className on <html> in app/layout.tsx. The fallback stacks
+     below only kick in if a font fails to load, so they're kept as safe
+     system-font backups rather than the primary source. */
+  --font-display: var(--font-fraunces), Georgia, "Iowan Old Style", serif;
+  --font-sans: var(--font-inter), -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-jbmono), "SF Mono", ui-monospace, Menlo, monospace;
+}
+
+@theme inline {
+  --color-bg: var(--color-bg);
+  --color-ink: var(--color-ink);
+  --color-ink-2: var(--color-ink-2);
+  --color-muted: var(--color-muted);
+  --color-border: var(--color-border);
+  --color-accent: var(--color-accent);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-ink);
+}
+
+.container-xl {
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+@media (min-width: 768px) {
+  .container-xl {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container-xl {
+    padding-left: 64px;
+    padding-right: 64px;
+  }
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.btn-focus:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.hairline {
+  height: 1px;
+  background: var(--color-border);
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
